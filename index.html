@@ -1,0 +1,756 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velocity Motors - Luxury Car Showroom</title>
+
+<style>
+
+/* EDIT ZONE 1: COLOURS AND FONTS */
+:root {
+  --main-color: #1E3A8A;
+  --background-color: #F1F5F9;
+  --accent-color: #C2410C;
+  --text-color: #1F2937;
+  --heading-font: "Trebuchet MS", sans-serif;
+  --body-font: Verdana, sans-serif;
+  --corner: 12px;
+
+  /* EDIT ZONE 2: ANIMATION */
+  --fade-time: 0.8s;
+  --fade-distance: 40px;
+  --hover-time: 0.3s;
+  --hover-lift: -8px;
+}
+
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--body-font);
+  background: #080D1B;
+  color: white;
+  line-height: 1.7;
+}
+
+h1, h2, h3 {
+  font-family: var(--heading-font);
+}
+
+header {
+  background: #050914;
+  padding: 20px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  color: #D6B35A;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+nav a {
+  margin: 10px;
+  text-decoration: none;
+  color: white;
+  font-size: 13px;
+}
+
+nav a:hover {
+  color: #D6B35A;
+}
+
+.menu-btn {
+  display: none;
+  background: transparent;
+  color: white;
+  border: none;
+  font-size: 25px;
+}
+
+section {
+  padding: 60px 8%;
+  text-align: center;
+}
+
+.section-title {
+  color: #D6B35A;
+  font-size: 32px;
+  margin-bottom: 35px;
+}
+
+/* HERO SECTION */
+
+.hero {
+  background: linear-gradient(120deg, #080D1B, #1E3A8A);
+  color: white;
+  padding: 100px 20px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 45px;
+  line-height: 1.3;
+}
+
+.hero p {
+  color: #CBD5E1;
+  max-width: 650px;
+  margin: 20px auto;
+}
+
+.hero span {
+  color: #D6B35A;
+}
+
+.hero-icon {
+  font-size: 70px;
+  margin-top: 20px;
+}
+
+/* BUTTON DESIGN */
+
+.btn {
+  display: inline-block;
+  background: var(--accent-color);
+  color: white;
+  padding: 12px 25px;
+  border-radius: var(--corner);
+  text-decoration: none;
+  margin-top: 15px;
+  transition: var(--hover-time);
+}
+
+.btn:hover {
+  background: #E06A35;
+  transform: translateY(-3px);
+}
+
+/* ABOUT SECTION */
+
+.about {
+  background: #101A30;
+}
+
+.about-box {
+  background: #1B2B4B;
+  padding: 30px;
+  border-radius: var(--corner);
+  max-width: 900px;
+  margin: auto;
+  color: #CBD5E1;
+}
+
+/* FEATURED CARS SECTION */
+
+.cars {
+  background: #080D1B;
+}
+
+.car-container {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.car-card {
+  background: #15213B;
+  padding: 25px 15px;
+  border-radius: var(--corner);
+  border: 1px solid #344568;
+  transition: transform var(--hover-time);
+}
+
+.car-card:hover {
+  transform: translateY(var(--hover-lift));
+  border-color: #D6B35A;
+}
+
+.car-icon {
+  font-size: 60px;
+  margin-bottom: 10px;
+}
+
+.car-card h3 {
+  color: #D6B35A;
+}
+
+.car-card p {
+  color: #CBD5E1;
+  font-size: 13px;
+}
+
+.price {
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+/* WHY CHOOSE US SECTION */
+
+.why {
+  background: #101A30;
+}
+
+.why-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.why-card {
+  background: #1B2B4B;
+  padding: 25px;
+  border-radius: var(--corner);
+}
+
+.why-card .icon {
+  font-size: 40px;
+}
+
+.why-card h3 {
+  color: #D6B35A;
+}
+
+/* OPENING HOURS SECTION */
+
+.hours {
+  background: #080D1B;
+}
+
+.hours-box {
+  background: #15213B;
+  padding: 30px;
+  max-width: 500px;
+  margin: auto;
+  border: 1px solid #D6B35A;
+  border-radius: var(--corner);
+}
+
+.status {
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+/* FAQ SECTION */
+
+.faq {
+  background: #101A30;
+}
+
+.faq-container {
+  max-width: 750px;
+  margin: auto;
+}
+
+.faq-item {
+  background: #1B2B4B;
+  margin: 15px 0;
+  border-radius: var(--corner);
+  overflow: hidden;
+}
+
+.faq-question {
+  width: 100%;
+  padding: 18px;
+  background: transparent;
+  color: white;
+  border: none;
+  text-align: left;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+}
+
+.faq-question:hover {
+  color: #D6B35A;
+}
+
+.faq-answer {
+  display: none;
+  padding: 0 18px 18px;
+  color: #CBD5E1;
+  text-align: left;
+}
+
+.faq-item.active .faq-answer {
+  display: block;
+}
+
+/* CONTACT SECTION */
+
+.contact {
+  background: #080D1B;
+}
+
+.contact p {
+  color: #CBD5E1;
+  margin: 12px;
+}
+
+/* FOOTER SECTION */
+
+footer {
+  background: #050914;
+  padding: 25px;
+  text-align: center;
+  color: #94A3B8;
+  font-size: 13px;
+}
+
+footer span {
+  color: #D6B35A;
+}
+
+/* SCROLL FADE ANIMATION */
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(var(--fade-distance));
+  transition: opacity var(--fade-time),
+              transform var(--fade-time);
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 950px) {
+  .car-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+
+  header {
+    flex-wrap: wrap;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    width: 100%;
+    padding-top: 15px;
+  }
+
+  nav.active {
+    display: flex;
+    flex-direction: column;
+  }
+
+  nav a {
+    margin: 8px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .car-container,
+  .why-container {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 50px 6%;
+  }
+
+  .section-title {
+    font-size: 26px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER SECTION -->
+
+<header>
+
+  <div class="logo">🏎 VELOCITY MOTORS</div>
+
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+  <nav id="navbar">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#cars">Cars</a>
+    <a href="#why">Why Us</a>
+    <a href="#hours">Hours</a>
+    <a href="#faq">FAQs</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero fade-in" id="home">
+
+  <h1>
+    Drive Your Dreams,<br>
+    <span>Experience the Difference</span>
+  </h1>
+
+  <p>
+    Discover premium automobiles, elegant designs and
+    an exceptional showroom experience at Velocity Motors.
+  </p>
+
+  <a href="#cars" class="btn">Explore Our Cars →</a>
+
+  <div class="hero-icon">🚘 ✨</div>
+
+</section>
+
+<!-- ABOUT SECTION -->
+
+<section class="about fade-in" id="about">
+
+  <h2 class="section-title">About Our Showroom</h2>
+
+  <div class="about-box">
+
+    <p>
+      Welcome to Velocity Motors, your destination for premium
+      automobiles. We showcase a collection of luxury and
+      performance vehicles from leading automobile brands.
+      Explore stylish cars, discover modern designs and find
+      the perfect vehicle for your dreams and lifestyle.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- FEATURED CARS SECTION -->
+
+<section class="cars" id="cars">
+
+  <h2 class="section-title fade-in">Our Featured Cars</h2>
+
+  <div class="car-container">
+
+    <div class="car-card fade-in">
+      <div class="car-icon">🚗</div>
+      <h3>BMW 3 Series</h3>
+      <p>Luxury, comfort and sporty performance.</p>
+      <div class="price">₹45,00,000</div>
+      <a href="#contact" class="btn">Enquire Now</a>
+    </div>
+
+    <div class="car-card fade-in">
+      <div class="car-icon">🚙</div>
+      <h3>Audi A4</h3>
+      <p>Elegant design with modern technology.</p>
+      <div class="price">₹46,00,000</div>
+      <a href="#contact" class="btn">Enquire Now</a>
+    </div>
+
+    <div class="car-card fade-in">
+      <div class="car-icon">🏎️</div>
+      <h3>Mercedes-Benz C-Class</h3>
+      <p>Premium comfort and sophisticated style.</p>
+      <div class="price">₹55,00,000</div>
+      <a href="#contact" class="btn">Enquire Now</a>
+    </div>
+
+    <div class="car-card fade-in">
+      <div class="car-icon">🚘</div>
+      <h3>Toyota Fortuner</h3>
+      <p>Powerful SUV with a bold road presence.</p>
+      <div class="price">₹35,00,000</div>
+      <a href="#contact" class="btn">Enquire Now</a>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- WHY CHOOSE US SECTION -->
+
+<section class="why" id="why">
+
+  <h2 class="section-title fade-in">Why Choose Us?</h2>
+
+  <div class="why-container">
+
+    <div class="why-card fade-in">
+      <div class="icon">🚘</div>
+      <h3>Premium Collection</h3>
+      <p>Explore a selection of luxury and premium vehicles.</p>
+    </div>
+
+    <div class="why-card fade-in">
+      <div class="icon">⭐</div>
+      <h3>Quality Experience</h3>
+      <p>Discover stylish vehicles in a premium showroom.</p>
+    </div>
+
+    <div class="why-card fade-in">
+      <div class="icon">🤝</div>
+      <h3>Customer Support</h3>
+      <p>Contact us for your vehicle-related enquiries.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- OPENING HOURS SECTION -->
+
+<section class="hours" id="hours">
+
+  <h2 class="section-title fade-in">Opening Hours</h2>
+
+  <div class="hours-box fade-in">
+
+    <h3>🕒 Visit Our Showroom</h3>
+
+    <p>Monday - Sunday</p>
+    <p>9:00 AM - 8:00 PM</p>
+
+    <div class="status" id="shopStatus">
+      Checking status...
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FAQ SECTION -->
+
+<section class="faq" id="faq">
+
+  <h2 class="section-title fade-in">
+    Frequently Asked Questions
+  </h2>
+
+  <div class="faq-container">
+
+    <div class="faq-item fade-in">
+
+      <button class="faq-question" onclick="toggleFAQ(this)">
+        What cars are available?
+        <span>+</span>
+      </button>
+
+      <div class="faq-answer">
+        We showcase BMW 3 Series, Audi A4,
+        Mercedes-Benz C-Class and Toyota Fortuner.
+      </div>
+
+    </div>
+
+    <div class="faq-item fade-in">
+
+      <button class="faq-question" onclick="toggleFAQ(this)">
+        What are your opening hours?
+        <span>+</span>
+      </button>
+
+      <div class="faq-answer">
+        Our showroom is open every day from
+        9:00 AM to 8:00 PM.
+      </div>
+
+    </div>
+
+    <div class="faq-item fade-in">
+
+      <button class="faq-question" onclick="toggleFAQ(this)">
+        How can I enquire about a car?
+        <span>+</span>
+      </button>
+
+      <div class="faq-answer">
+        You can contact our showroom using the
+        contact details provided below.
+        Add details here.
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CONTACT SECTION -->
+
+<section class="contact fade-in" id="contact">
+
+  <h2 class="section-title">Contact Us</h2>
+
+  <p>📍 Address: Add details here</p>
+
+  <p>📞 Phone: Add details here</p>
+
+  <p>📧 Email: Add details here</p>
+
+  <p>We look forward to welcoming you!</p>
+
+  <a href="#home" class="btn">Back to Top ↑</a>
+
+</section>
+
+<!-- FOOTER SECTION -->
+
+<footer>
+
+  <p>
+    © 2027 <span>Velocity Motors</span>.
+    All Rights Reserved.
+  </p>
+
+  <p>Drive Your Dreams. Experience Excellence.</p>
+
+</footer>
+
+<script>
+
+// EDIT ZONE 3: SETTINGS
+const FADE_START = 0.2;
+const OPEN_HOUR = 9;
+const CLOSE_HOUR = 20;
+
+// MOBILE MENU FUNCTION
+
+function toggleMenu() {
+
+  const navbar = document.getElementById("navbar");
+
+  navbar.classList.toggle("active");
+
+}
+
+// CLOSE MENU AFTER CLICK
+
+document.querySelectorAll("nav a").forEach(link => {
+
+  link.addEventListener("click", () => {
+
+    document.getElementById("navbar")
+      .classList.remove("active");
+
+  });
+
+});
+
+// OPENING HOURS FUNCTION
+
+function updateShopStatus() {
+
+  const now = new Date();
+
+  const currentHour =
+    now.getHours() + now.getMinutes() / 60;
+
+  const status = document.getElementById("shopStatus");
+
+  if (currentHour >= OPEN_HOUR &&
+      currentHour < CLOSE_HOUR) {
+
+    status.textContent = "🟢 Open Now";
+    status.style.color = "#4ADE80";
+
+  } else {
+
+    status.textContent = "🔴 Closed";
+    status.style.color = "#F87171";
+
+  }
+
+}
+
+updateShopStatus();
+
+setInterval(updateShopStatus, 60000);
+
+// FAQ OPEN AND CLOSE FUNCTION
+
+function toggleFAQ(button) {
+
+  const item = button.parentElement;
+
+  const isActive = item.classList.contains("active");
+
+  document.querySelectorAll(".faq-item").forEach(faq => {
+
+    faq.classList.remove("active");
+
+    faq.querySelector("span").textContent = "+";
+
+  });
+
+  if (!isActive) {
+
+    item.classList.add("active");
+
+    button.querySelector("span").textContent = "−";
+
+  }
+
+}
+
+// SCROLL FADE ANIMATION
+
+const observer = new IntersectionObserver(
+
+  (entries) => {
+
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+
+        entry.target.classList.add("visible");
+
+        observer.unobserve(entry.target);
+
+      }
+
+    });
+
+  },
+
+  {
+    threshold: FADE_START
+  }
+
+);
+
+document.querySelectorAll(".fade-in").forEach(element => {
+
+  observer.observe(element);
+
+});
+
+</script>
+
+</body>
+</html>
